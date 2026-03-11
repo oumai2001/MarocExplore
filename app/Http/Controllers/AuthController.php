@@ -8,17 +8,10 @@ use App\Http\Requests\RegisterRequest;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
-use OpenApi\Attributes as OA;
 
 class AuthController extends Controller
 {
     use ApiResponse;
-    
-    #[OA\Post(path: '/api/register', summary: 'Register a new user')]
-    #[OA\Parameter(name: 'name', in: 'query', required: true, schema: new OA\Schema(type: 'string'))]
-    #[OA\Parameter(name: 'email', in: 'query', required: true, schema: new OA\Schema(type: 'string'))]
-    #[OA\Parameter(name: 'password', in: 'query', required: true, schema: new OA\Schema(type: 'string'))]
-    #[OA\Response(response: 201, description: 'User registered successfully')]
 
     public function register(RegisterRequest $request)
     {
